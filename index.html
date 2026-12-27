@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tradefolio</title>
+<link rel="stylesheet" href="styles.css">
+<body>
+<header><strong>Trade<i>folio.</i></strong><button class=primary id=edit>↑ Import trades</button></header>
+<article hidden id=editor><p>Paste three columns, or load a CSV/TSV/TXT file or an MT5 HTML trade-history report. Enter net results after fees, without thousands separators.</p><input type=file id=file accept=".csv,.tsv,.txt,.html,.htm"><textarea id=rows placeholder="Date,Symbol,Net P&L
+2026-12-01,XAUUSD,72
+2026-12-02,BTCUSD,-34.50"></textarea><select id=unit><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>Pips</option><option>Points</option></select> <button class=primary id=generate>Generate report</button><p id=err role=alert></p></article>
+<section><div><small id=mode>Sample data · monthly recap</small><h1 id=title></h1></div><select aria-label="Report month" id=month></select></section>
+<article><small id=net></small><h1 id=total></h1><svg viewBox="0 0 620 110" preserveAspectRatio="none" id=chart></svg><section id=stats></section></article>
+<section><strong>Daily results</strong><button id=play>▶ Replay month</button></section><div id=grid></div><article id=detail></article>
+<script src="app.js"></script>
+</body>
