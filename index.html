@@ -2,12 +2,20 @@
 <title>Tradefolio</title>
 <link rel="stylesheet" href="styles.css">
 <body>
-<header><strong>Trade<i>folio.</i></strong><button class=primary id=edit>↑ Import trades</button></header>
-<article hidden id=editor><p>Paste three columns, or load a CSV/TSV/TXT file or an MT5 HTML trade-history report. Enter net results after fees, without thousands separators.</p><input type=file id=file accept=".csv,.tsv,.txt,.html,.htm"><textarea id=rows placeholder="Date,Symbol,Net P&L
+<header><strong><em>◢</em> Tradefolio</strong><div><button id=edit>↑ Import trades</button> <button class=primary id=add>＋ Add trade</button></div></header>
+<nav><button>Dashboard</button><button>Journal</button><button>Analytics</button><button>Calendar</button></nav>
+<article hidden id=entry><form id=form>
+<section><label>Date<input required type=date id=date></label><label>Symbol<input required id=symbol maxlength=32></label><label>Net P&L<input required type=number step=.01 id=result></label><label>Unit<select id=currency></select></label></section>
+<section><label>Strategy<input id=strategy placeholder="Breakout"></label><label>Mindset<input id=mood placeholder="Calm"></label><label>Mistake<input id=mistake placeholder="Late entry"></label></section>
+<textarea id=notes placeholder="Trade notes"></textarea><button class=primary>Save trade</button> <button type=button id=cancel>Cancel</button> <button type=button id=remove>Delete trade</button><p id=hint></p></form></article>
+<article hidden id=editor><p>Import replaces the current journal. Paste three columns or load a CSV or exported JSON backup. Enter net results after fees, without thousands separators.</p><input type=file id=file accept=".csv,.tsv,.txt,.json"><textarea id=rows placeholder="Date,Symbol,Net P&L
 2026-12-01,XAUUSD,72
-2026-12-02,BTCUSD,-34.50"></textarea><select id=unit><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>Pips</option><option>Points</option></select> <button class=primary id=generate>Generate report</button><p id=err role=alert></p></article>
+2026-12-02,BTCUSD,-34.50"></textarea><select id=unit><option>USD</option><option>INR</option><option>CAD</option><option>BRL</option><option>EUR</option><option>GBP</option><option>Pips</option><option>Points</option></select> <button class=primary id=generate>Generate report</button><p id=err role=alert></p></article>
 <section><div><small id=mode>Sample data · monthly recap</small><h1 id=title></h1></div><select aria-label="Report month" id=month></select></section>
-<article><small id=net></small><h1 id=total></h1><svg viewBox="0 0 620 110" preserveAspectRatio="none" id=chart></svg><section id=stats></section></article>
+<main id=overview><section id=stats></section><div class=split><article><small id=net></small><h1 id=total></h1><svg viewBox="0 0 620 110" preserveAspectRatio="none" id=chart></svg><div id=axis></div></article><article id=ring></article></div></main>
+<main hidden id=journal><article><section><strong>Trade journal</strong><input id=search placeholder="Filter by symbol or tag"></section><div id=list></div></article></main>
+<main hidden id=analytics></main><main id=calendar>
 <section><strong>Daily results</strong><button id=play>▶ Replay month</button></section><div id=grid></div><article id=detail></article>
+</main><footer><span id=status></span> <button id=backup>Export journal</button> <button onclick="window.print()">Print report</button></footer>
 <script src="app.js"></script>
 </body>

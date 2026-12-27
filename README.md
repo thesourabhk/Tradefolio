@@ -1,42 +1,34 @@
 # Tradefolio
 
-Tradefolio is a lightweight, browser-based trading journal recap. It summarizes imported trade results by month and day, with a cumulative P&L chart and a replay of daily results.
+Tradefolio is a browser-based trading journal for tracking trade results, reviewing performance, and keeping notes about strategy and execution.
 
-## Run Tradefolio
+## Run the app
 
-No installation, dependencies, or build step are required.
+The easiest option is to open `Tradefolio.html` in a modern browser. It is the standalone version and requires no installation, dependencies, or build step.
 
-### Open the standalone version
-
-Open `Tradefolio.html` in a modern web browser. It includes the HTML, styles, and application code in one file.
-
-### Open the split-source version
-
-Open `index.html` in a browser. Keep `index.html`, `styles.css`, and `app.js` together in the same folder.
-
-If your browser restricts local files, run a local server from the project folder:
+If your browser restricts opening local files, serve the project folder locally:
 
 ```powershell
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>. Press `Ctrl+C` in the terminal to stop the server.
+Then open <http://localhost:8000/Tradefolio.html>. Stop the server with `Ctrl+C` in the terminal.
+
+## Use the journal
+
+- **Dashboard:** Review the selected month's net P&L, cumulative chart, trade outcomes, and summary statistics.
+- **Journal:** Browse trades and filter entries by symbol or journal tags.
+- **Analytics:** Review performance metrics, including profit factor and maximum drawdown based on daily closes, and group results by symbol, strategy, mindset, or mistake.
+- **Calendar:** Inspect daily results, open a day's trade details, or replay the month's trading days.
+- **Add trade:** Record or edit a trade's date, symbol, net P&L, unit, strategy, mindset, mistake, and notes.
+
+Use the month selector to change the reporting period. The report can also be printed from the browser.
 
 ## Import trades
 
-1. Click **Import trades**.
-2. Choose a supported file, or paste trade data into the text area.
-3. Select the reporting unit if needed.
-4. Click **Generate report**.
+Click **Import trades** to load CSV, TSV, or TXT trade data, or an exported Tradefolio JSON backup. Importing replaces the current journal.
 
-Tradefolio accepts:
-
-- **CSV, TSV, or TXT** files containing date, symbol, and net P&L.
-- **MT5 HTML trade-history reports** (`.html` or `.htm`) with a closed-trades table.
-
-### CSV, TSV, and TXT format
-
-Use one trade per line, with three columns in this order:
+For CSV, TSV, and TXT, use three columns in this order: date, symbol, and net P&L. One trade goes on each line:
 
 ```csv
 Date,Symbol,Net P&L
@@ -44,30 +36,26 @@ Date,Symbol,Net P&L
 2026-12-02,BTCUSD,-34.50
 ```
 
-Dates must use `YYYY-MM-DD`. P&L values can have up to two decimal places; enter net results after fees and do not include thousands separators. Commas, tabs, and semicolons are accepted as column separators.
+Dates must use `YYYY-MM-DD`. Values can have up to two decimal places. Enter net results after fees and do not use thousands separators. Commas, tabs, and semicolons are accepted as separators. Select the unit used for the imported values (USD, INR, CAD, BRL, EUR, GBP, Pips, or Points).
 
-### MT5 HTML reports
+**MT5 HTML reports are not supported by this version.** Export or convert the trades to the three-column format before importing.
 
-Select an MT5 HTML report directly. Tradefolio supports UTF-8 and UTF-16 files and looks for a table with a `Commission` header. It reads trade dates, symbols, and profit values from that table, and detects USD, INR, EUR, or GBP from the account details when available.
+## Save and back up data
 
-This parser targets the MT5 report layout; it is not a general-purpose HTML or broker-report importer. If the report cannot be recognized, export or convert the trades to the three-column format above.
+Trades you add or import are saved in the current browser's local storage. They are not uploaded to a server. Browser storage is specific to that browser and device, so use **Export journal** to download a `journal.json` backup and keep a copy elsewhere.
 
-## Report features
+You can import that JSON backup later using **Import trades**. An import replaces the journal currently open in the app.
 
-- Monthly P&L and cumulative chart
-- Trade count, win rate, best trade, and worst trade
-- Calendar view with daily results
-- Per-day trade details and month-to-date P&L
-- Replay of the month, plus browser printing
-
-The included `trades.csv` is sample data. Imported data is processed in the browser and is not uploaded to a server.
+The app starts with sample trades when no saved journal is found. Saving a new trade while viewing the sample starts a journal with that trade instead of the sample data.
 
 ## Project files
 
+`Tradefolio.html` is the complete, current app. The split-source files are included for development, but are not currently a complete equivalent; use the standalone file to run Tradefolio.
+
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page structure for the split-source version |
-| `styles.css` | Page styling |
-| `app.js` | Import, parsing, calculations, and interactions |
-| `Tradefolio.html` | Standalone version with styles and JavaScript embedded |
-| `trades.csv` | Sample trade data |
+| `Tradefolio.html` | Standalone app with markup, styles, and application code |
+| `index.html` | Page markup for the split-source version |
+| `styles.css` | Styles for the split-source version |
+| `app.js` | JavaScript for the split-source version |
+| `trades.csv` | Example trade data |
