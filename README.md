@@ -1,34 +1,54 @@
 # Tradefolio
 
-Tradefolio is a browser-based trading journal for tracking trade results, reviewing performance, and keeping notes about strategy and execution.
+Tradefolio is a React-based trading journal for tracking trade results, reviewing performance, and recording strategy and execution notes.
 
-## Run the app
+## Requirements
 
-The easiest option is to open `Tradefolio.html` in a modern browser. It is the standalone version and requires no installation, dependencies, or build step.
+- Node.js 18 or later
+- npm (included with Node.js)
 
-If your browser restricts opening local files, serve the project folder locally:
+## Run locally
+
+From the project directory:
 
 ```powershell
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open <http://localhost:8000/Tradefolio.html>. Stop the server with `Ctrl+C` in the terminal.
+Open the local URL printed by Vite (usually <http://localhost:5173/>). Stop the development server with `Ctrl+C`.
 
-## Use the journal
+To create and preview a production build:
 
-- **Dashboard:** Review the selected month's net P&L, cumulative chart, trade outcomes, and summary statistics.
-- **Journal:** Browse trades and filter entries by symbol or journal tags.
-- **Analytics:** Review performance metrics, including profit factor and maximum drawdown based on daily closes, and group results by symbol, strategy, mindset, or mistake.
-- **Calendar:** Inspect daily results, open a day's trade details, or replay the month's trading days.
-- **Add trade:** Record or edit a trade's date, symbol, net P&L, unit, strategy, mindset, mistake, and notes.
+```powershell
+npm run build
+npm run preview
+```
 
-Use the month selector to change the reporting period. The report can also be printed from the browser.
+The compiled static site is written to `dist/`.
+
+## Deploy to GitHub Pages
+
+The workflow in `.github/workflows/deploy.yml` builds and deploys the app when changes are pushed to `main`.
+
+In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow will publish the app at <https://thesourabhk.github.io/Tradefolio/> after it completes.
+
+## Journal features
+
+- Dashboard with monthly net P&L, cumulative chart, win rate, and trade summaries
+- Searchable journal with strategy, mindset, mistake, and notes fields
+- Analytics grouped by symbol, strategy, mindset, and mistake
+- Calendar with daily results, trade details, and monthly replay
+- Manual trade entry, editing, and deletion
+- Browser printing and JSON journal backups
+
+The app stores journal entries in the current browser's local storage; it does not upload them to a server. Use **Export journal** to save a portable `journal.json` backup.
 
 ## Import trades
 
-Click **Import trades** to load CSV, TSV, or TXT trade data, or an exported Tradefolio JSON backup. Importing replaces the current journal.
+Choose **Import trades** to import CSV, TSV, or TXT trade data, XLSX spreadsheets, MT5 HTML account-history reports, or a previously exported Tradefolio JSON backup. Importing replaces the current journal. MT5 HTML and XLSX files are converted to the app's three-column format when selected.
 
-For CSV, TSV, and TXT, use three columns in this order: date, symbol, and net P&L. One trade goes on each line:
+Tabular imports use three columns in this order: date, symbol, and net P&L. Add one trade per line:
 
 ```csv
 Date,Symbol,Net P&L
@@ -36,26 +56,24 @@ Date,Symbol,Net P&L
 2026-12-02,BTCUSD,-34.50
 ```
 
-Dates must use `YYYY-MM-DD`. Values can have up to two decimal places. Enter net results after fees and do not use thousands separators. Commas, tabs, and semicolons are accepted as separators. Select the unit used for the imported values (USD, INR, CAD, BRL, EUR, GBP, Pips, or Points).
+Dates must use `YYYY-MM-DD`; P&L values may have up to two decimal places. Enter net results after fees without thousands separators. Commas, tabs, and semicolons are accepted as separators. Select the unit used for the imported values (USD, INR, CAD, BRL, EUR, GBP, Pips, or Points). XLSX imports map columns by common headings such as `Date`, `Symbol`, and `Net P&L` (or MT5 `Time`, `Symbol`, and `Profit`). HTML import reads closed positions from an MT5 account-history report and detects the account currency when available.
 
-**MT5 HTML reports are not supported by this version.** Export or convert the trades to the three-column format before importing.
+## Project structure
 
-## Save and back up data
+`Tradefolio.html` is a compatibility redirect to the React app entry point.
 
-Trades you add or import are saved in the current browser's local storage. They are not uploaded to a server. Browser storage is specific to that browser and device, so use **Export journal** to download a `journal.json` backup and keep a copy elsewhere.
-
-You can import that JSON backup later using **Import trades**. An import replaces the journal currently open in the app.
-
-The app starts with sample trades when no saved journal is found. Saving a new trade while viewing the sample starts a journal with that trade instead of the sample data.
-
-## Project files
-
-`Tradefolio.html` is the complete, current app. The split-source files are included for development, but are not currently a complete equivalent; use the standalone file to run Tradefolio.
-
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `Tradefolio.html` | Standalone app with markup, styles, and application code |
-| `index.html` | Page markup for the split-source version |
-| `styles.css` | Styles for the split-source version |
-| `app.js` | JavaScript for the split-source version |
-| `trades.csv` | Example trade data |
+| `src/app/` | App shell, navigation, and shared page state |
+| `src/features/dashboard/` | Monthly summary and cumulative P&L chart |
+| `src/features/journal/` | Journal list and browser-persisted journal state |
+| `src/features/analytics/` | Performance metrics and grouped results |
+| `src/features/calendar/` | Monthly calendar, daily details, and replay |
+| `src/features/trades/` | Trade form, import UI, and trade data helpers |
+| `src/main.jsx` | React application entry point |
+| `src/styles.css` | Global application styles |
+| `tests/` | Trade import and backup validation tests |
+| `index.html` | Vite HTML entry point |
+| `Tradefolio.html` | Compatibility redirect to `index.html` |
+| `examples/trades.csv` | Example trade data |
+| `.github/workflows/deploy.yml` | GitHub Pages deployment workflow |
